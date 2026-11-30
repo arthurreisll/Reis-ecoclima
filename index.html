@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reis Climate: informações climáticas da Amazônia, energias renováveis e prevenção de queimadas em português e inglês.">
+  <title>Reis Climate | Amazon Climate & Clean Energy</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Reis Climate, início">
+      <span class="brand-mark" aria-hidden="true">REIS</span>
+      <span><strong>REIS CLIMATE</strong><small>Clima • Climate • Energias Limpas</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#clima">Clima em tempo real</a>
+      <a href="#demonstracao">Como funciona</a>
+      <a href="#ciencia">Ciência aplicada</a>
+      <a href="#kits">Kits para florestas</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">REIS CLIMATE • CLIMATE AND CLEAN ENERGY</span>
+        <h1>Entenda o clima.<br><span>Proteja a natureza.</span></h1>
+        <p class="hero-slogan">Understand the climate. Protect nature.</p>
+        <p>Informação climática em tempo real, energia solar e eólica e prevenção inteligente para comunidades, florestas e casas.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#clima">Ver clima da Amazônia</a>
+          <a class="button secondary" href="#demonstracao">Explorar demonstrações</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustração animada do clima e da energia limpa">
+        <svg viewBox="0 0 640 430" role="img" aria-labelledby="hero-title">
+          <title id="hero-title">Sol, vento, floresta e casas alimentadas por energia limpa</title>
+          <circle cx="510" cy="88" r="46" fill="#ffd166"/>
+          <g class="sun-rays" stroke="#ffd166" stroke-width="7" stroke-linecap="round">
+            <path d="M510 25v-17M510 168v-17M447 88h-17M590 88h-17M466 44l-12-12M554 132l12 12M554 44l12-12M466 132l-12 12"/>
+          </g>
+          <path d="M0 302 Q120 240 230 300 T460 290 T640 260V430H0Z" fill="#174f3c"/>
+          <path d="M0 340 Q140 280 280 338T640 320V430H0Z" fill="#0d3c2c"/>
+          <g class="cloud" fill="#dceaf1">
+            <ellipse cx="178" cy="112" rx="70" ry="28"/><circle cx="145" cy="88" r="31"/><circle cx="190" cy="76" r="43"/><circle cx="225" cy="100" r="27"/>
+          </g>
+          <g class="wind-lines" fill="none" stroke="#74d7de" stroke-width="7" stroke-linecap="round">
+            <path d="M20 175C90 150 145 205 210 175"/>
+            <path d="M0 220C85 190 155 250 280 210"/>
+          </g>
+          <g transform="translate(73 252)">
+            <rect x="0" y="38" width="96" height="72" rx="5" fill="#f2e9d7"/>
+            <path d="M-14 42L48-8l62 50" fill="#8d5536"/>
+            <rect x="36" y="70" width="24" height="40" fill="#5d7d91"/>
+          </g>
+          <g transform="translate(420 250)">
+            <path d="M0 112V22M0 22l-28 90M0 22l28 90" fill="none" stroke="#8eabb5" stroke-width="7"/>
+            <g class="turbine"><circle cx="0" cy="22" r="7" fill="#eef8f8"/><path d="M0 22L-7-40A10 10 0 0112-40Z" fill="#eaf0ec"/><path d="M0 22L58 44A10 10 0 0112 56Z" fill="#eaf0ec"/><path d="M0 22L-51 45A10 10 0 01-16-5Z" fill="#eaf0ec"/></g>
+          </g>
+          <g class="energy-flow" fill="none" stroke="#69f6b1" stroke-width="5" stroke-dasharray="12 10"><path d="M420 282C330 290 260 330 170 310"/></g>
+          <g fill="#14765a"><circle cx="260" cy="330" r="34"/><circle cx="290" cy="350" r="29"/><circle cx="580" cy="350" r="38"/></g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="clima" class="section">
+      <div class="section-heading">
+        <div><span class="eyebrow">MONITORAMENTO</span><h2>Clima da Amazônia em tempo real</h2></div>
+        <p>Dados públicos abertos, atualizados automaticamente. Informações oficiais devem ser conferidas nos órgãos meteorológicos.</p>
+      </div>
+      <div class="weather-layout">
+        <article class="map-card">
+          <div class="map-toolbar">
+            <label>Localidade
+              <select id="location-select">
+                <option value="-3.119,-60.0216">Manaus, AM</option>
+                <option value="-1.455,-48.502">Belém, PA</option>
+                <option value="-8.761,-63.903">Porto Velho, RO</option>
+                <option value="-15.598,-56.099">Cuiabá, MT</option>
+              </select>
+            </label>
+            <button id="refresh-weather" class="icon-button" type="button" aria-controls="weather-panel news-grid" aria-busy="false">Atualizar clima e notícias</button>
+          </div>
+          <div class="amazon-map" role="img" aria-label="Mapa ilustrativo da Amazônia com indicadores climáticos">
+            <svg viewBox="0 0 600 390">
+              <path d="M140 55L235 25l88 29 95-14 68 55 54 100-42 98-89 48-110-8-90 30-74-86-45-91 35-78z" fill="#1d8061" stroke="#75dba7" stroke-width="5"/>
+              <path d="M205 20c80 62 48 134 108 181 40 31 82 79 69 155M90 180c96 13 158 47 223 131M332 54c-25 64-7 107 33 151" fill="none" stroke="#67bca0" stroke-width="3" stroke-dasharray="8 8"/>
+              <g id="map-marker" transform="translate(255 175)">
+                <circle r="22" fill="#ffd166" stroke="#fff" stroke-width="5"/><circle r="34" fill="none" stroke="#ffd166" stroke-width="3" opacity=".55"/>
+              </g>
+            </svg>
+          </div>
+          <div class="map-links">
+            <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">Imagens de satélite NASA</a>
+            <a href="https://data.inpe.br/queimadas/situacao_atual/" target="_blank" rel="noopener" referrerpolicy="no-referrer">Focos de queimadas INPE</a>
+            <a href="https://www.cptec.inpe.br/" target="_blank" rel="noopener">Previsão CPTEC/INPE</a>
+          </div>
+        </article>
+
+        <aside class="weather-panel" id="weather-panel">
+          <span class="status-line"><i></i> Dados meteorológicos públicos</span>
+          <p id="weather-location" class="weather-location">Manaus, AM</p>
+          <div class="temperature"><strong id="temperature">--</strong><span>°C</span></div>
+          <p id="weather-description">Atualizando condições...</p>
+          <div class="weather-grid">
+            <div><small>Vento</small><strong id="wind-speed">-- km/h</strong></div>
+            <div><small>Umidade</small><strong id="humidity">--%</strong></div>
+            <div><small>Chuva</small><strong id="rain">-- mm</strong></div>
+            <div><small>Probabilidade</small><strong id="probability">--%</strong></div>
+          </div>
+          <div class="ai-summary"><span>Resumo automático • baseado nos dados, sem IA generativa</span><p id="weather-summary">Conectando ao serviço meteorológico público...</p></div>
+          <p class="updated-at" id="weather-updated">Última consulta: aguardando dados</p>
+        </aside>
+      </div>
+
+      <div class="news-heading">
+        <h3>Fontes e notícias climáticas</h3>
+        <div class="news-meta"><span>Atualização automática a cada 5 minutos</span><span id="news-updated" role="status" aria-live="polite">Carregando notícias...</span></div>
+      </div>
+      <div class="news-grid" id="news-grid">
+        <a class="news-card" href="https://g1.globo.com/meio-ambiente/" target="_blank" rel="noopener"><span>G1 • Meio Ambiente</span><h4>Acompanhar clima, desastres e políticas ambientais</h4><small>Notícias atualizadas pelo jornal</small></a>
+        <a class="news-card" href="https://www.inpe.br/noticias" target="_blank" rel="noopener"><span>INPE • Ciência</span><h4>Satélites, queimadas e monitoramento climático</h4><small>Instituição pública de pesquisa</small></a>
+        <a class="news-card" href="https://metsul.com/" target="_blank" rel="noopener"><span>Metsul</span><h4>Análises meteorológicas e alertas regionais</h4><small>Fonte jornalística independente</small></a>
+      </div>
+    </section>
+
+    <section id="demonstracao" class="section demo-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">DEMONSTRAÇÃO ANIMADA</span><h2>Como a energia limpa chega à casa</h2></div>
+        <p>Imagens 2D e animação curta explicam o processo sem representar equipamentos reais.</p>
+      </div>
+      <div class="demo-tabs" role="tablist" aria-label="Tipos de energia">
+        <button class="active" type="button" role="tab" aria-selected="true" data-source="solar">☀️ Energia solar</button>
+        <button type="button" role="tab" aria-selected="false" data-source="eolica">〰️ Energia eólica</button>
+        <button type="button" role="tab" aria-selected="false" data-source="kits">⚡ Proteção florestal</button>
+      </div>
+      <div class="demo-canvas" id="demo-canvas" role="img" aria-label="Animação 2D do sistema solar">
+        <svg id="solar-demo" class="demo-view active" viewBox="0 0 900 430">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9e8f4"/><stop offset=".68" stop-color="#e5f4ed"/><stop offset="1" stop-color="#d8c194"/></linearGradient>
+            <linearGradient id="solar-glass" x2="1" y2="1"><stop stop-color="#3d8dc3"/><stop offset=".55" stop-color="#164e7b"/><stop offset="1" stop-color="#0b2947"/></linearGradient>
+            <linearGradient id="roof-metal" x2="0" y2="1"><stop stop-color="#b5c5c8"/><stop offset="1" stop-color="#718891"/></linearGradient>
+          </defs>
+          <rect width="900" height="430" fill="url(#sky)"/>
+          <circle cx="760" cy="70" r="38" fill="#ffd166" class="pulse"/>
+          <g class="solar-rays" stroke="#ffd166" stroke-width="5" stroke-dasharray="9 10"><path d="M700 105L580 230M735 115L605 240M760 120L650 240"/></g>
+          <path d="M0 330Q170 270 330 330T600 320T900 300V430H0Z" fill="#b9a177"/>
+          <g class="panel">
+            <path d="M75 250L245 205L300 320L125 365Z" fill="url(#solar-glass)" stroke="#d7e3e3" stroke-width="9"/>
+            <path d="M84 250L245 210L291 318L129 358Z" fill="none" stroke="#94c2d4" stroke-width="2"/>
+            <path d="M118 241l49 109M166 229l49 108M214 217l48 106M95 278l179-46M107 306l180-46M119 334l180-46" stroke="#9bc8d8" stroke-width="2" opacity=".8"/>
+            <path d="M120 365L109 394M275 330l15 38M100 394H300" stroke="url(#roof-metal)" stroke-width="7"/>
+            <path d="M84 260l40 6M105 316l41 2M225 218l25 5" stroke="#fff" stroke-width="3" opacity=".45"/>
+          </g>
+          <path d="M300 300C410 300 390 220 470 220" class="moving-wire"/>
+          <g class="equipment"><rect x="440" y="180" width="130" height="90" rx="8" fill="#e1e6e3" stroke="#667e85" stroke-width="5"/><rect x="450" y="190" width="110" height="68" rx="4" fill="#f3f5ef"/><circle cx="545" cy="205" r="4" fill="#2fbd8b"/><text x="505" y="220">CONTROLADOR</text><text x="505" y="248">INVERSOR</text></g>
+          <path d="M570 220H650" class="moving-wire"/>
+          <g class="equipment"><rect x="650" y="180" width="120" height="90" rx="8" fill="#5c6e71" stroke="#d5ddda" stroke-width="5"/><rect x="661" y="192" width="98" height="65" rx="5" fill="#dfe6dc"/><rect x="675" y="202" width="70" height="24" rx="3" fill="#4a6b63"/><text x="710" y="220">BATERIA</text><text x="710" y="248">ARMAZENA</text></g>
+          <path d="M770 220H830" class="moving-wire"/>
+          <g class="house"><path d="M820 235L880 185l70 50v105h-130z" fill="#efe7d7"/><path d="M805 238l75-70l85 70" fill="none" stroke="#9a5638" stroke-width="16"/><rect x="852" y="290" width="35" height="50" fill="#52758a"/></g>
+          <g class="step-labels"><text x="40" y="55">1. Luz solar</text><text x="415" y="145">2. Controle</text><text x="640" y="145">3. Bateria</text><text x="810" y="355">4. Casa</text></g>
+          <g class="material-labels">          <text x="210" y="405">Vidro • células de silício • moldura de alumínio</text><text x="465" y="294">Eletrônica de controle</text><text x="710" y="294">Células e proteção</text></g>
+        </svg>
+
+        <svg id="eolica-demo" class="demo-view" viewBox="0 0 900 430">
+          <defs><linearGradient id="wind-sky" x2="0" y2="1"><stop stop-color="#a8dceb"/><stop offset=".75" stop-color="#e7f2eb"/><stop offset="1" stop-color="#c5b486"/></linearGradient><linearGradient id="steel" x2="1"><stop stop-color="#657d86"/><stop offset=".5" stop-color="#eef3ef"/><stop offset="1" stop-color="#80959a"/></linearGradient></defs>
+          <rect width="900" height="430" fill="url(#wind-sky)"/>
+          <path d="M0 330Q170 270 330 330T600 320T900 300V430H0Z" fill="#b9a177"/>
+          <g class="wind-stream" fill="none" stroke="#81edf1" stroke-width="7" stroke-dasharray="18 14"><path d="M20 145C150 95 270 180 380 120"/><path d="M10 205C180 155 290 240 430 180"/></g>
+          <g class="turbine-live" transform="translate(250 175)">
+            <path d="M0 150V40" stroke="url(#steel)" stroke-width="15"/><path d="M-5 150L0 40" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="0" cy="40" r="12" fill="#eef3ef" stroke="#637982" stroke-width="4"/>
+            <rect x="-32" y="28" width="57" height="23" rx="8" fill="url(#steel)" stroke="#637982" stroke-width="3"/>
+            <g class="blades"><path d="M0 40L-12-42Q0-60 12-42Z" fill="#f5f7f0" stroke="#718890" stroke-width="2"/><path d="M0 40L78 62Q88 77 62 80Z" fill="#f5f7f0" stroke="#718890" stroke-width="2"/><path d="M0 40l-70 58q-20 1-18-25Z" fill="#f5f7f0" stroke="#718890" stroke-width="2"/></g>
+          </g>
+          <g class="transformer"><rect x="430" y="250" width="100" height="100" rx="6" fill="#d7dedb" stroke="#647c83" stroke-width="5"/><rect x="440" y="262" width="80" height="76" rx="3" fill="#eef1e8"/><text x="480" y="290">GERADOR</text><text x="480" y="320">CONVERSOR</text></g>
+          <path d="M530 300C640 300 610 220 700 220" class="moving-wire"/>
+          <g class="tower"><path d="M710 315V150M780 315V150M710 180H780M710 225H780M710 270H780M710 180l70 45M780 180l-70 45M710 225l70 45M780 225l-70 45" fill="none" stroke="url(#steel)" stroke-width="6"/><path d="M700 165H790M700 210H790M700 255H790" stroke="#46616b" stroke-width="4"/><text x="745" y="130">REDE ELÉTRICA</text></g>
+          <g class="house"><path d="M820 315L870 270l50 45v65h-100z" fill="#efe7d7"/><path d="M810 318l60-58l60 58" fill="none" stroke="#9a5638" stroke-width="12"/></g>
+          <g class="step-labels"><text x="170" y="55">1. Vento move as pás</text><text x="460" y="55">2. Gerador e controle</text><text x="745" y="55">3. Cabos distribuem energia</text></g>
+          <g class="material-labels"><text x="200" y="395">Pás de material compósito • torre de aço</text><text x="480" y="375">Cobre e componentes eletrônicos</text><text x="745" y="350">Condutores isolados</text></g>
+        </svg>
+
+        <svg id="kit-demo" class="demo-view" viewBox="0 0 900 430">
+          <defs>
+            <linearGradient id="firesky" x2="0" y2="1"><stop stop-color="#91d2e7"/><stop offset=".7" stop-color="#d9e8d9"/><stop offset="1" stop-color="#d3bd8f"/></linearGradient>
+            <filter id="flare"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <rect width="900" height="430" fill="url(#firesky)"/>
+          <g class="satellite" transform="translate(810 165)">
+            <rect x="-18" y="-10" width="36" height="20" rx="4" fill="#d9e6e8"/>
+            <rect x="-55" y="-12" width="30" height="24" fill="#246bb4"/>
+            <rect x="25" y="-12" width="30" height="24" fill="#246bb4"/>
+            <path d="M-25 0H-55M25 0H55" stroke="#b8c9d0" stroke-width="3"/>
+            <circle cx="0" cy="0" r="3" fill="#ffd166"/>
+          </g>
+          <g class="scan-line"><path d="M810 200L565 270" stroke="#69f6b1" stroke-width="3" stroke-dasharray="8 8"/><circle cx="565" cy="270" r="30" fill="none" stroke="#69f6b1" stroke-width="3"/></g>
+          <path d="M0 330Q170 270 330 330T600 320T900 300V430H0Z" fill="#174f3c"/>
+          <g class="forest-trees">
+            <g transform="translate(95 260)"><rect x="-4" y="20" width="8" height="70" fill="#70462c"/><circle cy="10" r="45" fill="#1f8061"/><circle cx="-22" cy="25" r="29" fill="#27885d"/><circle cx="24" cy="25" r="28" fill="#27885d"/></g>
+            <g transform="translate(195 280)"><rect x="-4" y="20" width="8" height="60" fill="#70462c"/><circle cy="10" r="38" fill="#1f8061"/></g>
+            <g transform="translate(805 250)"><rect x="-4" y="20" width="8" height="80" fill="#70462c"/><circle cy="10" r="48" fill="#1f8061"/></g>
+          </g>
+          <g class="firebreak"><path d="M330 360H780" stroke="#d7a96b" stroke-width="22"/><path d="M330 360H780" stroke="#714d2f" stroke-width="8" stroke-dasharray="12 10"/></g>
+          <g class="fire-points" fill="#ff7a45">
+            <circle cx="310" cy="306" r="12"/><circle cx="330" cy="295" r="9"/><circle cx="348" cy="312" r="14"/>
+          </g>
+          <g class="flame-glow" opacity=".35" filter="url(#flare)" fill="#ffb14a"><circle cx="330" cy="300" r="42"/></g>
+          <g class="brigade" transform="translate(455 265)">
+            <rect x="-12" y="28" width="120" height="50" rx="8" fill="#cf4838"/>
+            <rect x="-4" y="8" width="64" height="30" rx="6" fill="#e94f3d"/>
+            <circle cx="20" cy="82" r="12" fill="#202a30"/><circle cx="90" cy="82" r="12" fill="#202a30"/>
+            <path d="M110 55l48-20" stroke="#e2edf0" stroke-width="6"/>
+            <path d="M155 30l55-28" stroke="#74d7de" stroke-width="9" stroke-dasharray="10 8" class="water-jet"/>
+          </g>
+          <g class="lookout" transform="translate(680 210)">
+            <path d="M0 120V30M-35 120H35M-28 55H28M0 30l-28 25M0 30l28 25" stroke="#c8d8d8" stroke-width="7"/>
+            <rect x="-16" y="-2" width="32" height="28" rx="3" fill="#ddb75e"/>
+            <circle cx="0" cy="12" r="4" fill="#62f4b1"/>
+          </g>
+          <g class="house-protection" transform="translate(610 285)">
+            <path d="M0 50L70 0l70 50v85H0z" fill="#efe7d7"/><path d="M-12 52l82-62l82 62" fill="none" stroke="#9a5638" stroke-width="14"/>
+            <path d="M70 0V-58M70-58l-18 20M70-58l18 20" stroke="#b8cbd3" stroke-width="7"/>
+            <path d="M70-58V70M70 70l-40 25M70 70l40 25" fill="none" stroke="#68ddac" stroke-width="6"/>
+          </g>
+          <g class="step-labels">
+            <text x="175" y="55">1. Satélite detecta calor</text>
+            <text x="460" y="55">2. Alerta e brigada respondem</text>
+            <text x="760" y="55">3. Aceiro e combate</text>
+          </g>
+          <g class="material-labels">
+            <text x="200" y="135">Sensor orbital • confirme o alerta em campo</text>
+            <text x="445" y="415">Aceiro planejado • ferramentas • água</text>
+            <text x="710" y="195">Haste + cabo + aterramento</text>
+          </g>
+          <g class="warning-label">
+            <rect x="520" y="82" width="350" height="48" rx="8"/>
+            <text x="695" y="112">Para-raios protegem estruturas; não impedem incêndios na mata.</text>
+          </g>
+        </svg>
+      </div>
+      <div class="demo-explainer">
+        <article id="demo-description"><span>TECNOLOGIA 1</span><h3>O caminho da energia solar</h3><p>A luz solar excita elétrons em células fotovoltaicas. O controlador regula a tensão, a bateria guarda energia útil e o inversor transforma a corrente para equipamentos compatíveis.</p></article>
+        <div class="formula-card"><small>RELACIONAMENTO DIDÁTICO</small><strong>P = V × I</strong><p>Potência (W) = tensão (V) × corrente (A)</p></div>
+      </div>
+      <p class="diagram-note">Ilustrações esquemáticas 2D: materiais e componentes representam exemplos reais, não especificações de instalação.</p>
+    </section>
+
+    <section class="section daily-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">BENEFÍCIOS NO COTIDIANO</span><h2>Energia e informação que ajudam de verdade</h2></div>
+        <p>Renováveis apoiam a transição para eletricidade com menos emissões durante a operação. O resultado depende do local, do projeto e da manutenção.</p>
+      </div>
+      <div class="daily-grid">
+        <article><span>☀</span><h3>Mais previsibilidade em casa</h3><p>Com sistema e bateria corretamente dimensionados, painéis podem manter luzes, comunicação e cargas essenciais durante falhas da rede.</p></article>
+        <article><span>〰</span><h3>Sol e vento se complementam</h3><p>Em locais com recurso eólico comprovado, uma turbina pode complementar a geração solar. A bateria armazena eletricidade — não vento.</p></article>
+        <article><span>⌁</span><h3>Decisões melhores no tempo severo</h3><p>Previsões e alertas oficiais ajudam famílias a planejar deslocamentos e proteger equipamentos, animais e pessoas.</p></article>
+      </div>
+      <p class="diagram-note">A fabricação, o transporte e o descarte dos equipamentos também têm impactos ambientais; prefira projetos eficientes, reparáveis e com destinação correta.</p>
+    </section>
+
+    <section id="ciencia" class="section">
+      <div class="section-heading"><div><span class="eyebrow">FÍSICA & QUÍMICA</span><h2>Da ciência à vida real — e o que ainda é teoria</h2></div></div>
+      <div class="science-grid">
+        <article><span>01</span><h3>Efeito fotovoltaico</h3><p>Fótons promovem elétrons em materiais semicondutores. Silício cristalino é usado hoje em painéis comerciais.</p><p class="status"><b>Vida real:</b> sistemas solares comprovados.</p></article>
+        <article><span>02</span><h3>Conservação da energia</h3><p>Uma turbina converte parte da energia cinética do vento em movimento mecânico e depois em eletricidade. Há perdas por atrito e aerodinâmica.</p><p class="status"><b>Vida real:</b> turbinas em áreas de vento favorável.</p></article>
+        <article><span>03</span><h3>Armazenamento químico</h3><p>Em baterias de íon-lítio, íons migram entre eletrodos. A capacidade diminui com ciclos, temperatura e envelhecimento.</p><p class="status"><b>Vida real:</b> exige BMS, ventilação e descarte seguro.</p></article>
+        <article><span>04</span><h3>Ondas sem fio</h3><p>Sinais eletromagnéticos podem transportar energia em pequenas potências. Longas distâncias e alta potência perdem eficiência e exigem controle rigoroso.</p><p class="status"><b>Teoria/limite real:</b> curta distância e eficiência técnica.</p></article>
+        <article><span>05</span><h3>Para-raios e queimadas</h3><p>Um sistema de proteção com captor, condutores e aterramento reduz riscos de danos em uma edificação quando projetado conforme as normas.</p><p class="status"><b>Importante:</b> não impede raios de atingirem a floresta nem evita incêndios iniciados por descargas. Monitoramento e brigadas continuam essenciais.</p></article>
+        <article><span>06</span><h3>Armazenar o vento</h3><p>O vento é convertido primeiro em eletricidade ou movimento; armazenar somente o vento não é prático sem bateria ou reservatório.</p><p class="status"><b>Projeto real:</b> sistemas híbridos com armazenamento.</p></article>
+      </div>
+    </section>
+
+    <section id="kits" class="section kit-section">
+      <div class="section-heading"><div><span class="eyebrow">COMUNIDADES REMOTAS</span><h2>Kits explicados por necessidade</h2></div><p>Os projetos devem ser dimensionados por profissionais habilitados e seguir normas brasileiras.</p></div>
+      <div class="kit-grid">
+        <article><span>1</span><h3>Casa isolada</h3><p>Painéis solares, bateria, controlador, inversor e proteções para iluminação, rádio e dispositivos essenciais.</p></article>
+        <article><span>2</span><h3>Comunidade na floresta</h3><p>Sistema híbrido solar-eólico quando houver vento consistente, com manutenção local e bateria compartilhada.</p></article>
+        <article><span>3</span><h3>Proteção contra incêndio</h3><p>Satélites identificam calor, os sinais são enviados à brigada, aceiros interrompem o avanço e o acesso a água segura permite o combate.</p></article>
+        <article><span>4</span><h3>Monitoramento climático</h3><p>Estação local, satélite público e alertas oficiais ajudam no planejamento de chuva, vento e queimadas.</p></article>
+      </div>
+    </section>
+
+    <section id="emergencia" class="section emergency-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">CONTATOS DE EMERGÊNCIA</span><h2>Emergência | Emergency</h2></div>
+        <p>Use os números nacionais em perigo imediato. Para atendimentos regionais, consulte o órgão oficial do seu estado.</p>
+      </div>
+      <div class="emergency-grid">
+        <a href="tel:193"><span>🚒 Corpo de Bombeiros</span><strong>193</strong><small>Incêndio, resgate e riscos ambientais</small></a>
+        <a href="tel:190"><span>👮 Polícia Militar</span><strong>190</strong><small>Emergências policiais e rondas regionais</small></a>
+        <a href="tel:192"><span>🚑 SAMU</span><strong>192</strong><small>Atendimento médico de urgência</small></a>
+        <a href="tel:199"><span>🛟 Defesa Civil</span><strong>199</strong><small>Desastres, chuvas e alertas municipais</small></a>
+      </div>
+      <div class="regional-links">
+        <a href="https://www.gov.br/infraestrutura/pt-br/assuntos/transito/denatran/cgjn-policias-civis" target="_blank" rel="noopener">Polícias civis regionais</a>
+        <a href="https://www.ibama.gov.br/linhas-de-fiscalizacao" target="_blank" rel="noopener">Fiscalização ambiental do Ibama</a>
+        <a href="https://www.gov.br/cidadania/pt-br/acoes-e-programas/defesa-civil" target="_blank" rel="noopener">Defesa Civil nacional</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Arthur Reis - Todos os direitos reservados.</p>
+    <p>Desenvolvido por Arthur Reis.</p>
+  </footer>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

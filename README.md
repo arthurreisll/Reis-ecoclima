@@ -40,8 +40,9 @@ python -m unittest discover -s tests -v
 2. Confirme os arquivos em **Changes**.
 3. Faça um commit com uma mensagem clara.
 4. Clique em **Push origin**.
-5. Ative GitHub Pages em **Settings > Pages > Source: GitHub Actions**.
-6. O workflow `.github/workflows/pages.yml` publica a pasta `frontend`.
+5. Em **Settings > Pages**, escolha um método de publicação:
+   - **Deploy from a branch > main > /(root)** para publicar o `index.html` da raiz.
+   - **GitHub Actions** para o workflow `.github/workflows/pages.yml` publicar a pasta `frontend`.
 
 Para publicar também a API do backend, crie um Web Service no Render usando `render.yaml` e mantenha o nome `reis-nature-api` (a URL é configurada em `frontend/config.js`). O backend usa a porta fornecida pelo Render. A configuração estática do frontend mantém o clima funcional diretamente pelo Open-Meteo se a API estiver indisponível; notícias ao vivo dependem do backend estar publicado e acessível.
 
