@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: reis-nature-api
+    runtime: python
+    buildCommand: ""
+    startCommand: python backend/server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
