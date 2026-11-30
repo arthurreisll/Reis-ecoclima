@@ -1,3 +1,9 @@
+![HTML](https://img.shields.io/badge/HTML-FF6B35?style=flat)
+![CSS](https://img.shields.io/badge/CSS-2965F1?style=flat)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat)
+
 # 🌍 Reis EcoClima | Reis Climate
 
 ### Entenda o clima. Proteja a natureza. 🌱
