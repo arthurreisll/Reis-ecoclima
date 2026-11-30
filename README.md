@@ -1,54 +1,100 @@
-# Reis Climate
+# 🌍 Reis EcoClima | Reis Climate
 
-Desenvolvido por Arthur Reis.
+### Entenda o clima. Proteja a natureza. 🌱
 
-Site Full Stack educacional sobre clima da Amazônia, energia solar, energia eólica, prevenção de queimadas e segurança em comunidades remotas.
+Site educativo sobre o clima da Amazônia, energias limpas e proteção ambiental. Com dados em tempo real, notícias climáticas, animações educativas e orientações para comunidades.
 
-## Funcionalidades
+**👉 Acesse o site aqui:**
+https://arthurreisll.github.io/Reis-ecoclima/
 
-- Dados meteorológicos públicos pela API Open-Meteo.
-- Painel climático para Manaus, Belém, Porto Velho e Cuiabá.
-- Links para NASA Worldview, INPE Queimadas e CPTEC/INPE.
-- Demonstrações animadas 2D de energia solar, eólica e prevenção de queimadas.
-- Notícias climáticas recentes por feed público.
-- Atualização manual de clima e notícias, com renovação automática a cada cinco minutos.
-- Síntese transparente baseada em dados públicos e manchetes; não usa IA generativa.
-- Contatos nacionais de emergência e links de órgãos regionais.
-- Explicações de física e química separando tecnologia real de conceitos teóricos.
-- Estrutura frontend estático + backend Python, adequada para GitHub Pages e Render.
+---
 
-## Executar localmente
+## 📖 Sobre o projeto
 
-Abra um terminal na raiz do projeto:
+**Reis Climate** é um site educativo sobre o clima da Amazônia e o uso de energias limpas. O projeto reúne informações meteorológicas, notícias ambientais e explicações visuais para ajudar visitantes a entender melhor temas como energia solar, energia eólica e prevenção de queimadas.
 
-```powershell
+O painel climático apresenta dados públicos para **Manaus, Belém, Porto Velho e Cuiabá**, além de links para fontes oficiais como **NASA, INPE e CPTEC/INPE**. As notícias podem ser atualizadas pelo backend do projeto, e o painel oferece atualização manual e automática a cada cinco minutos.
+
+O site também conta com animações 2D educativas sobre geração de energia solar e eólica e proteção florestal, explicações de física e química, orientações gerais para comunidades remotas e contatos nacionais de emergência. As animações são ilustrativas. Os dados e resumos automáticos não substituem alertas oficiais nem representam IA generativa.
+
+---
+
+## ✨ O que tem no site?
+
+### 🌡️ Clima em Tempo Real
+- Painel climático para Manaus, Belém, Porto Velho e Cuiabá
+- Temperatura, sensação térmica, umidade, vento e chuva
+- Atualização manual e automática a cada 5 minutos
+- Dados públicos da API Open-Meteo
+
+### ☀️ Energia Limpa
+- **Energia Solar:** Como o painel solar transforma luz do sol em energia
+- **Energia Eólica:** Como o vento movimenta as turbinas e gera eletricidade
+- Explicações simples de física e química
+- Animações 2D educativas mostrando como tudo funciona
+
+### 📰 Notícias Climáticas
+- Notícias ambientais atualizadas
+- Feed RSS consultado pelo backend
+- Alertas sobre clima, queimadas e meio ambiente
+- Links para fontes oficiais: NASA, INPE, CPTEC/INPE
+
+### 🔥 Prevenção de Queimadas
+- Orientações de prevenção
+- Proteção florestal e da Amazônia
+- Como agir em caso de fumaça e fogo
+- Cuidados para comunidades remotas
+
+### 🚨 Números de Emergência
+- **190 -** Polícia Militar
+- **193 -** Corpo de Bombeiros
+- **192 -** SAMU / Ambulância
+- **199 -** Defesa Civil
+- **181 -** Disque Denúncia
+- Contatos nacionais direto no site para acesso rápido
+
+### 🌳 Proteção da Amazônia
+- Informações sobre a floresta
+- Importância da Amazônia para o clima do Brasil e do mundo
+- Dicas de preservação e sustentabilidade
+
+### 📱 Para Todo Mundo
+- Funciona no celular, tablet e computador
+- Visual bonito, fácil e rápido de entender
+- Feito para estudantes, professores e comunidades
+
+---
+
+## 🛠️ Tecnologias Usadas
+
+- **Frontend:** HTML, CSS e JavaScript
+- **Backend:** Python
+- **Dados meteorológicos:** API pública Open-Meteo
+- **Notícias:** Feed RSS consultado pelo backend
+- **Publicação:** GitHub Pages
+
+---
+
+## 🚀 Como usar?
+
+1. Clique no link do site no topo desta página
+2. Escolha sua cidade no painel climático
+3. Explore as animações, notícias e orientações
+4. Não precisa baixar nada!
+
+## 📚 Para Desenvolvedores
+
+```bash
+git clone https://github.com/arthurreisll/Reis-ecoclima.git
+cd Reis-ecoclima
 python backend/server.py
-python -m http.server 8080 --directory frontend
-```
+---
 
-Acesse `http://127.0.0.1:8080`.
+## 💚 Feito por
 
-## Testes
+**Arthur Reis**
+Projeto Reis EcoClima - feito com carinho para a natureza, para a Amazônia e para o futuro!
 
-```powershell
-python -m unittest discover -s tests -v
-```
+---
 
-## Publicar no GitHub
-
-1. Abra o projeto no GitHub Desktop.
-2. Confirme os arquivos em **Changes**.
-3. Faça um commit com uma mensagem clara.
-4. Clique em **Push origin**.
-5. Em **Settings > Pages**, escolha um método de publicação:
-   - **Deploy from a branch > main > /(root)** para publicar o `index.html` da raiz.
-   - **GitHub Actions** para o workflow `.github/workflows/pages.yml` publicar a pasta `frontend`.
-
-Para publicar também a API do backend, crie um Web Service no Render usando `render.yaml` e mantenha o nome `reis-nature-api` (a URL é configurada em `frontend/config.js`). O backend usa a porta fornecida pelo Render. A configuração estática do frontend mantém o clima funcional diretamente pelo Open-Meteo se a API estiver indisponível; notícias ao vivo dependem do backend estar publicado e acessível.
-
-## Segurança e dados
-
-- O site não afirma que raio pode ser capturado como fonte elétrica.
-- O para-raios tem função de proteção e aterramento.
-- Dados públicos são atualizados pela fonte externa; alertas oficiais prevalecem.
-- Projetos elétricos reais exigem profissionais habilitados e normas vigentes.
+⭐ **Se gostou do projeto, deixa uma estrela aqui no GitHub! Isso ajuda muito!**
